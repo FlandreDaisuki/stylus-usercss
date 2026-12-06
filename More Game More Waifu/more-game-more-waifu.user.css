@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           More Game More Waifu
 @namespace      https://l.flandre.tw/github/stylus-usercss
-@version        1.0.14
+@version        1.0.15
 @description    Make me buy games on dlsite easily
 @author         FlandreDaisuki<github@flandre.tw>
 @updateURL      https://stylus-usercss.flandre.tw/More%20Game%20More%20Waifu/more-game-more-waifu.user.css
@@ -381,7 +381,6 @@
       }
     }
 
-
     if (streamingMode) {
       li.search_result_img_box_inner:not(:has(a.btn_dl)) div.work_thumb_inner::after,
       li.search_result_img_box_inner:has(a.btn_dl) div.work_thumb_inner:hover::after {
@@ -398,6 +397,102 @@
   /* Fix DLSite not purshased filter */
   body:has(ul.left_refine_list > li.refine_checkbox.selected > a[data-ga4-ref="not_purchased_filter"]) li.search_result_img_box_inner:not(:has(a.btn_cart)):not(:has(a.btn_cart_in)) {
     display: none;
+  }
+
+  /* https://www.dlsite.com/maniax/fsr/=/:pathQueryPattern2 */
+  table[data-component="search-result-list"] > tbody {
+    position: relative;
+    display: grid;
+
+    tr[data-component="search-result-item"] {
+      position: relative;
+      display: grid;
+      grid-template-columns: 225px 1fr 210px;
+
+      td {
+        width: auto;
+        height: auto;
+        padding-bottom: 12px;
+      }
+    }
+
+    if (highlightFavorite) {
+      tr[data-component="search-result-item"]:has(li.work_btn_list_item a.btn_favorite_in)::after {
+        content: '';
+        display: block;
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        inset: 0;
+        box-sizing: border-box;
+        pointer-events: none;
+        border: 3px dashed #000;
+      }
+    }
+
+    if (obscureAnimation) {
+      tr[data-component="search-result-item"]:has(div.work_category.type_MOV) div.work_thumb_inner {
+        background-color: black;
+
+        & > div:has(a > picture) {
+          transition: opacity 0.3s;
+          opacity: 0.2;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    if (highlightDiscount) {
+      dl.work_1col > dd.work_price_wrap > span.type_sale {
+        font-size: 1.5rem;
+        height: 2rem;
+        line-height: 1.8rem;
+      }
+    }
+
+    if (highlightPurchased) {
+      tr[data-component="search-result-item"]:has(a.btn_dl) div.work_thumb_inner {
+        position: relative;
+        overflow: hidden;
+
+        &:not(:hover) {
+          img {
+            opacity: 0.1;
+          }
+
+          &::after {
+            content: var(--label-item-purchased, '買いました');
+            white-space: nowrap;
+            display: inline-block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: var(--font-size-item-purchased-search, 2rem);
+            transform-origin: center center;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            background-color: #F8F9FA;
+            color: #2D3436;
+            box-shadow: 0 0 8px gray;
+            padding: 0 60%;
+          }
+        }
+      }
+    }
+
+    if (streamingMode) {
+      tr[data-component="search-result-item"]:not(:has(a.btn_dl)) div.work_thumb_inner::after,
+      tr[data-component="search-result-item"]:has(a.btn_dl) div.work_thumb_inner:hover::after {
+        background: var(--bg-checkerboard);
+        content: '';
+        display: block;
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+      }
+    }
   }
 
   /* #endregion Page: search */

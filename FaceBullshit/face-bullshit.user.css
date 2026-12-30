@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           FaceBullshit
 @namespace      https://l.flandre.tw/github/stylus-usercss
-@version        4.0.5
+@version        4.0.6
 @description    Beautify Facebook 2025 layout
 @author         FlandreDaisuki<github@flandre.tw>
 @license        CC-BY-SA-4.0
@@ -74,8 +74,8 @@
   }
 
   if (hide-non-followed-posts) {
-    /* 未追蹤粉專或未加入社團的推薦貼文 */
-    [aria-posinset]:has(h4 [role="button"]) {
+    /* 動態中的追蹤或加入按鈕位於分隔點後。略過貼文彈窗及驗證徽章。 */
+    [aria-posinset]:has(h4 span + span > [role="button"]:not([aria-haspopup], [role="dialog"] *)) {
       display: none;
     }
   }
